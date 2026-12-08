@@ -1,10 +1,4 @@
----
-
-### 3. `README.md` Principal Actualizado (Con Todas las Evidencias Visuales)
-
-Copia y pega este bloque en el **`README.md`** principal de tu repositorio. Incluye todas las imágenes de `assets/` organizadas por etapa (arquitectura/pines, simulación QuestaSim y validación FPGA vs. MATLAB/UART)[cite: 13]:
-
-```markdown
+markdown
 # Coprocesador RTL de Fusión Sensorial IMU en FPGA (DE2i-150)
 
 ![FPGA](https://img.shields.io/badge/FPGA-Intel%20Cyclone%20IV%20GX-0071C5?style=for-the-badge&logo=intel)
