@@ -22,7 +22,7 @@
 
 ---
 
-## 📌 Descripción del proyecto
+## Descripción del proyecto
 
 Este repositorio contiene el desarrollo de un **coprocesador de fusión sensorial IMU implementado en Verilog-2001**, orientado a la estimación de los ángulos **Roll** y **Pitch** a partir de mediciones provenientes de un acelerómetro y un giroscopio.
 
@@ -48,7 +48,6 @@ Uno de los objetivos de diseño es evitar depender de bloques DSP dedicados para
 
 ---
 
-## 🎯 Objetivos
 
 ### Objetivo general
 
@@ -68,7 +67,7 @@ Diseñar e integrar un coprocesador digital basado en FPGA que procese informaci
 
 ---
 
-## ⚙️ Especificaciones del sistema
+## Especificaciones del sistema
 
 | Parámetro | Descripción |
 |---|---|
@@ -91,7 +90,7 @@ La restricción del reloj principal se encuentra documentada en `quartus/imu_fus
 
 ---
 
-## 🧠 Fundamentos de procesamiento
+## Fundamentos de procesamiento
 
 ### 1. Unidad de medición inercial (IMU)
 
@@ -136,7 +135,7 @@ Esta separación facilita revisar la lógica de control de manera independiente 
 
 ---
 
-## 🏗️ Arquitectura del sistema
+## Arquitectura del sistema
 
 El flujo general de información se puede resumir de la siguiente manera:
 
@@ -202,74 +201,7 @@ Los formatos de trama, campos, orden de bytes, escalamiento y demás detalles de
 - `rtl/` — módulos de recepción y transmisión.
 - `scripts/python/` — herramientas de envío y procesamiento de datos.
 
-No se deben asumir valores de baud rate, longitud de paquete o codificación sin revisar la definición vigente del protocolo en esos archivos.
-
----
-
-## 📁 Organización del repositorio
-
-```text
-fpga-imu-sensor-fusion/
-│
-├── assets/
-│   ├── asignacion_pines_de2i150.jpeg
-│   ├── comparacion_pitch.png
-│   ├── comparacion_roll.png
-│   ├── consola_questa_pass.png
-│   ├── error_cuantizacion.png
-│   ├── fsm_uart_tx.png
-│   ├── rtl_fsmd_core.png
-│   ├── rtl_top_level_quartus.png
-│   ├── sim_wave_fusion_core.png
-│   ├── sim_wave_uart_rx.png
-│   └── telemetria_uart_powershell.png
-│
-├── docs/
-│   ├── FORMATOS_Y_PROTOCOLO.md
-│   ├── Resultados.txt
-│   └── [reportes y presentación del proyecto]
-│
-├── quartus/
-│   ├── imu_fusion_de2i150.qpf
-│   ├── [archivos de configuración del proyecto]
-│   ├── [asignación de pines .qsf]
-│   └── [restricciones de reloj .sdc]
-│
-├── rtl/
-│   ├── imu_fusion_de2i150.v
-│   ├── imu_fusion_core.v
-│   ├── imu_controller.v
-│   ├── imu_datapath.v
-│   ├── uart_rx.v
-│   ├── uart_tx.v
-│   └── [módulos de paquetes UART]
-│
-├── scripts/
-│   ├── python/
-│   │   ├── send_imu_frames.py
-│   │   ├── hex4_to_csv.py
-│   │   ├── demo_synthetic.csv
-│   │   └── requirements.txt
-│   │
-│   └── matlab/
-│       ├── compare_fpga_matlab.m
-│       └── [archivos de referencia y comparación]
-│
-├── tb/
-│   ├── tb_imu_fusion_core.v
-│   ├── tb_imu_uart_packet_rx.v
-│   ├── tb_uart_loopback.v
-│   └── run_questa.do
-│
-├── LICENSE
-└── README.md
-```
-
-> La estructura anterior resume las rutas y archivos identificados en la documentación del repositorio. Los nombres entre corchetes representan grupos de archivos, no nombres literales. Para consultar el árbol actualizado, abre las carpetas directamente en GitHub.
-
----
-
-## 🖼️ Evidencia visual y resultados
+## Evidencia visual y resultados
 
 Las siguientes figuras están enlazadas directamente desde `assets/`. Se incluyen individualmente para que GitHub pueda mostrarlas dentro del README y para facilitar la revisión de cada parte del desarrollo.
 
@@ -363,7 +295,7 @@ La validación numérica compara las salidas del procesamiento implementado en F
 
 ---
 
-## 🧪 Verificación y validación
+##  Verificación y validación
 
 El repositorio contempla distintos niveles de comprobación:
 
@@ -405,7 +337,7 @@ La interpretación de estas métricas requiere que ambas señales estén expresa
 
 ---
 
-## 💻 Herramientas y dependencias
+##  Herramientas y dependencias
 
 ### Herramientas de desarrollo
 
@@ -424,86 +356,8 @@ La interpretación de estas métricas requiere que ambas señales estén expresa
 
 La conexión física, niveles eléctricos, pines y configuración del puerto deben verificarse con la documentación de la tarjeta y los archivos de configuración del proyecto antes de conectar señales.
 
----
 
-## 🚀 Guía de reproducción
-
-### 1. Clonar el repositorio
-
-```bash
-git clone https://github.com/adonayreynoso3-dot/fpga-imu-sensor-fusion.git
-cd fpga-imu-sensor-fusion
-```
-
-### 2. Revisar el proyecto de Quartus
-
-1. Abrir Intel Quartus Prime.
-2. Seleccionar **File → Open Project**.
-3. Abrir `quartus/imu_fusion_de2i150.qpf`.
-4. Confirmar que el dispositivo seleccionado corresponde a la FPGA de la DE2i-150.
-5. Revisar las asignaciones de pines y el archivo de restricciones de reloj.
-6. Ejecutar la compilación.
-7. Revisar los mensajes de compilación y los reportes del Timing Analyzer.
-
-No se deben modificar las asignaciones de pines sin contrastarlas con la tarjeta física y el archivo de configuración correspondiente.
-
-### 3. Ejecutar la simulación en QuestaSim
-
-Desde la carpeta `tb/`, ejecutar:
-
-```tcl
-vsim -do run_questa.do
-```
-
-El script contiene la secuencia de ejecución preparada para las pruebas del repositorio. Si se ejecuta desde otra carpeta, puede ser necesario ajustar el directorio de trabajo para que las rutas relativas del script se resuelvan correctamente.
-
-### 4. Preparar el entorno de Python
-
-Desde una terminal ubicada en la raíz del repositorio:
-
-```bash
-python -m venv .venv
-```
-
-Activar el entorno en Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-Instalar las dependencias:
-
-```bash
-pip install -r scripts/python/requirements.txt
-```
-
-Si el archivo de dependencias cambia de ubicación en una versión posterior del repositorio, utilizar la ruta que corresponda al árbol vigente.
-
-### 5. Ejecutar la prueba de comunicación serial
-
-Con la FPGA configurada y conectada al equipo anfitrión, ejecutar el script de envío:
-
-```bash
-python scripts/python/send_imu_frames.py COM5 scripts/python/demo_synthetic.csv --output fpga_results.csv
-```
-
-Reemplazar `COM5` por el puerto serial real asignado por el sistema operativo. Cerrar previamente cualquier terminal o programa que tenga ocupado ese puerto.
-
-El archivo `demo_synthetic.csv` se utiliza como conjunto de datos de demostración según la guía del proyecto. La prueba requiere que el diseño FPGA esté programado y que la configuración serial coincida con el protocolo implementado.
-
-### 6. Comparar resultados en MATLAB
-
-Abrir MATLAB, establecer como directorio de trabajo la carpeta correspondiente y ejecutar:
-
-```matlab
-compare_fpga_matlab
-```
-
-El script documentado en el repositorio es `scripts/matlab/compare_fpga_matlab.m`. La comparación requiere los archivos de datos de entrada y resultados esperados por el propio script.
-
----
-
-## 📚 Documentación adicional
+## Documentación adicional
 
 Para profundizar en la implementación, consultar los siguientes recursos del repositorio:
 
@@ -518,38 +372,7 @@ Para profundizar en la implementación, consultar los siguientes recursos del re
 | `scripts/python/` | Envío de tramas y procesamiento de archivos |
 | `scripts/matlab/` | Modelo de referencia y comparación |
 
----
-
-## ⚠️ Consideraciones y alcance
-
-- El objetivo de plataforma documentado es la tarjeta Terasic DE2i-150 con FPGA Intel Cyclone IV GX.
-- El reloj de referencia del proyecto es de 50 MHz.
-- La descripción funcional general identifica el procesamiento de acelerómetro y giroscopio y la estimación de Roll/Pitch.
-- La arquitectura separa control, procesamiento y comunicación serial.
-- El uso de punto fijo requiere considerar cuidadosamente precisión, escalamiento y cuantización.
-- Las imágenes constituyen evidencia visual complementaria; la verificación reproducible debe realizarse ejecutando los testbenches y scripts correspondientes.
-- La comparación FPGA–MATLAB solo es válida si se mantienen consistentes las muestras, las unidades y la alineación temporal.
-- No se presentan aquí cifras de frecuencia máxima, consumo, utilización de recursos o precisión final porque deben obtenerse de los reportes de implementación y resultados medidos del proyecto.
-
----
-
-## 🔭 Trabajo futuro
-
-Algunas líneas de continuación para fortalecer el proyecto son:
-
-1. Documentar de manera exhaustiva el mapa de registros, anchos de palabra y escalamiento de cada señal.
-2. Mantener trazabilidad entre requisitos, módulos RTL y casos de prueba.
-3. Ampliar los testbenches con casos límite y condiciones de error de comunicación.
-4. Automatizar la ejecución de regresiones y la generación de resultados.
-5. Incorporar reportes reproducibles de utilización de recursos y temporización de Quartus.
-6. Cuantificar el error de estimación para diferentes secuencias de movimiento.
-7. Evaluar el efecto de la cuantización y del ancho de palabra sobre la precisión.
-8. Documentar el procedimiento de programación y prueba física en la DE2i-150.
-9. Añadir ejemplos de datos de entrada y salida que permitan reproducir la validación de extremo a extremo.
-
----
-
-## 👥 Autores y contexto académico
+## Autores y contexto académico
 
 **Institución:** Universidad de Guadalajara — Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI)  
 **Programa académico:** Ingeniería en Robótica  
@@ -562,22 +385,7 @@ Algunas líneas de continuación para fortalecer el proyecto son:
 - **Adonay Reynoso Jaimes** — [@Adonay0510](https://github.com/Adonay0510)
 - **José Ernesto Villaseñor Topete**
 
----
-
-## 📄 Licencia
-
-Este proyecto incluye un archivo `LICENSE` en la raíz del repositorio. Consulta ese archivo para conocer los términos de uso, modificación y distribución aplicables al código.
-
----
-
-## ⭐ Reconocimientos
-
-Si este proyecto te resulta útil para estudiar diseño RTL, arquitectura FSMD, comunicación UART, procesamiento digital o validación de sistemas FPGA, puedes dejar una estrella al repositorio o compartir sugerencias mediante GitHub Issues.
 
 <div align="center">
-
-**Desarrollado como proyecto académico de diseño digital y sistemas reconfigurables.**
-
-[Volver al inicio](#coprocesador-rtl-de-fusión-sensorial-imu-en-fpga)
 
 </div>
