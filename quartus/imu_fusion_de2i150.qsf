@@ -1,1 +1,56 @@
+# Terasic DE2i-150 - Cyclone IV GX EP4CGX150DF31C7
+set_global_assignment -name FAMILY "Cyclone IV GX"
+set_global_assignment -name DEVICE EP4CGX150DF31C7
+set_global_assignment -name TOP_LEVEL_ENTITY imu_fusion_de2i150
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 25.1.0
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 
+set_global_assignment -name VERILOG_FILE ../rtl/imu_datapath.v
+set_global_assignment -name VERILOG_FILE ../rtl/imu_controller.v
+set_global_assignment -name VERILOG_FILE ../rtl/imu_fusion_core.v
+set_global_assignment -name VERILOG_FILE ../rtl/uart_rx.v
+set_global_assignment -name VERILOG_FILE ../rtl/uart_tx.v
+set_global_assignment -name VERILOG_FILE ../rtl/imu_uart_packet_rx.v
+set_global_assignment -name VERILOG_FILE ../rtl/imu_uart_packet_tx.v
+set_global_assignment -name VERILOG_FILE ../rtl/imu_fusion_de2i150.v
+
+# Reloj integrado de 50 MHz
+set_location_assignment PIN_AJ16 -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+
+# Boton KEY[0] (activo en bajo)
+set_location_assignment PIN_AA26 -to KEY0_N
+set_instance_assignment -name IO_STANDARD "2.5 V" -to KEY0_N
+
+# UART del conector DB9 a traves del transceptor RS-232 integrado
+set_location_assignment PIN_B27 -to RS232_RXD
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to RS232_RXD
+set_location_assignment PIN_H24 -to RS232_TXD
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to RS232_TXD
+
+# LEDs de estado
+set_location_assignment PIN_T23 -to LEDR[0]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDR[0]
+set_location_assignment PIN_T24 -to LEDR[1]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDR[1]
+set_location_assignment PIN_V27 -to LEDR[2]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDR[2]
+set_location_assignment PIN_W25 -to LEDR[3]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDR[3]
+
+# Los demas LEDs quedan sin usar y sintetizan a cero.
+set_global_assignment -name SDC_FILE imu_fusion_de2i150.sdc
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name ENABLE_OCT_DONE OFF
+set_global_assignment -name USE_CONFIGURATION_DEVICE OFF
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_NEAR_END_VMEAS "HALF VCCIO" -fall
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -rise
+set_global_assignment -name OUTPUT_IO_TIMING_FAR_END_VMEAS "HALF SIGNAL SWING" -fall
+set_global_assignment -name ACTIVE_SERIAL_CLOCK FREQ_40MHZ
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
