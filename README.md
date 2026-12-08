@@ -27,7 +27,7 @@
 
 ## Arquitectura del Coprocesador
 
-```mermaid
+
 flowchart LR
     subgraph PC["PC Host (Python / MATLAB)"]
         IN["Tramas IMU (CSV / Serial)"]
