@@ -1,4 +1,3 @@
-
 # Coprocesador RTL de Fusión Sensorial IMU en FPGA (DE2i-150)
 
 ![FPGA](https://img.shields.io/badge/FPGA-Intel%20Cyclone%20IV%20GX-0071C5?style=for-the-badge&logo=intel)
