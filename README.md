@@ -1,3 +1,10 @@
+---
+
+### 3. `README.md` Principal Actualizado (Con Todas las Evidencias Visuales)
+
+Copia y pega este bloque en el **`README.md`** principal de tu repositorio. Incluye todas las imágenes de `assets/` organizadas por etapa (arquitectura/pines, simulación QuestaSim y validación FPGA vs. MATLAB/UART)[cite: 13]:
+
+```markdown
 # Coprocesador RTL de Fusión Sensorial IMU en FPGA (DE2i-150)
 
 ![FPGA](https://img.shields.io/badge/FPGA-Intel%20Cyclone%20IV%20GX-0071C5?style=for-the-badge&logo=intel)
@@ -7,33 +14,31 @@
 ![Python](https://img.shields.io/badge/HIL-Python%203-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![MATLAB](https://img.shields.io/badge/Validación-MATLAB-ED6A1A?style=for-the-badge)
 
-> **Estimación de orientación (Roll y Pitch) en tiempo real mediante arquitectura FSMD en punto fijo sin multiplicadores DSP, implementada en una tarjeta Terasic DE2i-150 y validada mediante simulación RTL, pruebas Hardware-in-the-Loop (HIL) y modelo de referencia en MATLAB.**
+> **Coprocesador digital en Verilog-2001 para estimación de orientación (Roll y Pitch) en tiempo real mediante arquitectura FSMD en punto fijo sin multiplicadores DSP, sintetizado en Intel Quartus Prime para la tarjeta Terasic DE2i-150 y validado en QuestaSim, Python (UART) y MATLAB.**
 
 ---
 
-## Resumen Ejecutivo del Sistema
+## Especificaciones del Sistema
 
-| Parámetro | Especificación |
+| Parámetro | Detalle |
 | :--- | :--- |
-| **Tarjeta Objetivo** | Terasic DE2i-150 (`Intel Cyclone IV GX EP4CGX150DF31C7`) |
-| **Reloj Base del Sistema** | $50\text{ MHz}$ (con restricciones temporales en `.sdc`) |
-| **Lenguaje de Descripción** | Verilog-2001 sintetizable (arquitectura **FSMD**) |
-| **Aritmética** | Punto fijo con signo (`Q9.15` / `Q9.6` / enteros de 16 bits, libre de DSPs) |
-| **Procesamiento de Señal** | Filtro FIR de suma corrediza + filtro complementario (acelerómetro + giroscopio) |
-| **Comunicación Serial** | UART RS-232 (recepción de tramas IMU y envío de telemetría *Roll/Pitch*) |
-| **Entorno de Verificación** | QuestaSim / ModelSim, Python (`PySerial`) y MATLAB (*Golden Model*) |
+| **Tarjeta de Desarrollo** | Terasic DE2i-150 (`Intel Cyclone IV GX EP4CGX150DF31C7`) |
+| **Reloj Principal** | $50\text{ MHz}$ (restringido en `quartus/imu_fusion_de2i150.sdc`) |
+| **Arquitectura Digital** | **FSMD** (*Finite State Machine with Datapath*) en Verilog-2001 |
+| **Aritmética** | Punto fijo con signo sin bloques DSP (sumas, restas y desplazamientos) |
+| **Algoritmo de Fusión** | Filtro FIR + filtro complementario (acelerómetro + giroscopio) |
+| **Enlace Serial** | UART RS-232 (recepción de tramas IMU y envío de *Roll/Pitch*) |
+| **Herramientas de Prueba** | QuestaSim / ModelSim, Python (`PySerial`) y MATLAB |
 
 ---
 
 ## Arquitectura del Coprocesador
 
-El diseño separa la **unidad de control** (`imu_controller`) de la **ruta de datos** (`imu_datapath`) dentro de `imu_fusion_core`, reutilizando recursos de cómputo de forma secuencial para calcular *Roll* y *Pitch* a partir de las tramas recibidas por UART en `imu_fusion_de2i150`.
-
 ```mermaid
 flowchart LR
     subgraph PC["PC Host (Python / MATLAB)"]
-        CSV["Tramas IMU (CSV / Serial)"]
-        LOG["Registro de Resultados & RMSE"]
+        IN["Tramas IMU (CSV / Serial)"]
+        OUT["Roll / Pitch & Análisis RMSE"]
     end
 
     subgraph FPGA["Terasic DE2i-150 — imu_fusion_de2i150"]
@@ -46,7 +51,7 @@ flowchart LR
         TX["imu_uart_packet_tx + uart_tx"]
     end
 
-    CSV -->|"UART RX"| RX
-    RX -->|"Muestras 16-bit con signo"| CORE
-    CORE -->|"Roll / Pitch estimados"| TX
-    TX -->|"UART TX"| LOG
+    IN -->|"UART RX"| RX
+    RX -->|"Datos 16-bit con signo"| CORE
+    CORE -->|"Ángulos estimados"| TX
+    TX -->|"UART TX"| OUT
