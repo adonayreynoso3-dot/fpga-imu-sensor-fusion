@@ -118,9 +118,9 @@ En hardware digital, la representación de punto fijo permite trabajar con núme
 
 En términos generales, una representación con `F` bits fraccionarios interpreta el entero almacenado como:
 
-\[
+$$
 x_{\mathrm{real}} = \frac{x_{\mathrm{entero}}}{2^F}
-\]
+$$
 
 Las operaciones deben considerar el escalamiento, el signo, el ancho de los registros, el truncamiento y la posible saturación o desbordamiento. Los detalles concretos de formato y protocolo deben consultarse en los archivos de RTL y en `docs/FORMATOS_Y_PROTOCOLO.md`.
 
@@ -186,7 +186,7 @@ Los nombres anteriores corresponden a los módulos documentados en la estructura
 
 ---
 
-## 🔌 Comunicación UART
+## Comunicación UART
 
 La UART proporciona el enlace de datos entre la FPGA y el equipo anfitrión. El repositorio contiene módulos independientes para recepción y transmisión, además de bloques dedicados al manejo de paquetes.
 
