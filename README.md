@@ -155,9 +155,9 @@ Donde:
 - ($\theta[k]\$): orientación estimada.
 - $\(\theta[k-1]\)$: estimación anterior.
 - $omega[k]$: velocidad angular del giroscopio.
-- \(\Delta t\): intervalo de muestreo.
-- \(\theta_{acc}[k]\): estimación obtenida del acelerómetro.
-- \(\alpha\): factor de ponderación.
+- $\(\Delta t\)$: intervalo de muestreo.
+- $\(\theta_{acc}[k]\)$: estimación obtenida del acelerómetro.
+- $\(\alpha\)$: factor de ponderación.
 
 Esta ecuación describe el principio general del filtro complementario. Los coeficientes, el escalamiento y las operaciones efectivamente implementadas deben consultarse en el RTL.
 
