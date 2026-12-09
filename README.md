@@ -152,9 +152,9 @@ $$
 
 Donde:
 
-- \(\theta[k]\): orientación estimada.
-- \(\theta[k-1]\): estimación anterior.
-- \(\omega[k]\): velocidad angular del giroscopio.
+- ($\theta[k]\$): orientación estimada.
+- $\(\theta[k-1]\)$: estimación anterior.
+- $omega[k]$: velocidad angular del giroscopio.
 - \(\Delta t\): intervalo de muestreo.
 - \(\theta_{acc}[k]\): estimación obtenida del acelerómetro.
 - \(\alpha\): factor de ponderación.
