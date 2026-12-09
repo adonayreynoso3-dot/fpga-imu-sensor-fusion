@@ -24,8 +24,6 @@
 
 </div>
 
----
-
 # 1. Descripción del proyecto
 
 Este repositorio contiene el desarrollo de un **coprocesador de fusión sensorial IMU implementado en Verilog-2001**, orientado a la estimación de los ángulos **Roll** y **Pitch** a partir de mediciones provenientes de un acelerómetro y un giroscopio.
@@ -52,7 +50,6 @@ Uno de los objetivos de diseño es evitar depender de bloques DSP dedicados para
 
 > **Alcance de los resultados:** las capturas y archivos del repositorio documentan el diseño RTL, la simulación, la comunicación serial y la comparación numérica. La reproducción de cada resultado depende de utilizar los archivos, versiones de herramientas, configuración de pines y hardware indicados en el proyecto.
 
----
 
 # 2. Objetivos
 
@@ -72,7 +69,6 @@ Diseñar e integrar un coprocesador digital basado en FPGA que procese informaci
 8. Utilizar Python para generar o enviar tramas de prueba y recuperar resultados.
 9. Comparar las estimaciones obtenidas con una referencia de MATLAB y analizar el error numérico.
 
----
 
 # 3. Especificaciones del sistema
 
@@ -96,8 +92,6 @@ Diseñar e integrar un coprocesador digital basado en FPGA que procese informaci
 La restricción del reloj principal se encuentra documentada en:
 
 `quartus/imu_fusion_de2i150.sdc`
-
----
 
 # 4. Fundamentos de procesamiento
 
@@ -204,7 +198,6 @@ Contiene los registros y bloques combinacionales o secuenciales encargados de re
 
 Esta separación facilita revisar la lógica de control de manera independiente de las operaciones aritméticas.
 
----
 
 # 5. Arquitectura del sistema
 
@@ -260,7 +253,6 @@ flowchart LR
 
 Para conocer las señales, anchos de bus, estados y temporización exactos, consultar los archivos fuente dentro de `rtl/`.
 
----
 
 # 6. Comunicación UART
 
@@ -281,7 +273,6 @@ Los formatos de trama, campos, orden de bytes, escalamiento y demás detalles de
 
 UART describe el protocolo de comunicación serial. Los niveles eléctricos de la conexión dependen de la interfaz física utilizada y no deben confundirse con el protocolo lógico.
 
----
 
 # 7. Evidencia visual y resultados
 
@@ -315,7 +306,6 @@ Esta sección reúne las vistas del diseño digital, la integración de los mód
 
 *Evidencia de la asignación de señales del diseño a los pines de la tarjeta de desarrollo.*
 
----
 
 ## 7.2 Simulación y verificación funcional
 
@@ -339,7 +329,6 @@ La simulación permite observar la evolución de las señales internas, comproba
 
 *Evidencia de la ejecución de la prueba en QuestaSim. El resultado mostrado corresponde a la corrida capturada; para reproducirla se debe ejecutar el script de simulación del repositorio.*
 
----
 
 ## 7.3 Comunicación y telemetría
 
@@ -353,7 +342,6 @@ Las herramientas de Python facilitan el envío de datos de prueba y la captura d
 
 *Captura de la salida serial recibida en el equipo anfitrión.*
 
----
 
 ## 7.4 Comparación numérica y análisis de error
 
@@ -379,7 +367,6 @@ Las gráficas permiten inspeccionar el seguimiento de Roll y Pitch, mientras que
 
 *Evidencia gráfica del análisis del error asociado a la representación numérica.*
 
----
 
 # 8. Verificación y validación
 
@@ -436,7 +423,6 @@ La interpretación de estas métricas requiere que ambas señales estén expresa
 
 Los valores numéricos concretos deben tomarse de los resultados generados por los scripts y documentos del repositorio.
 
----
 
 # 9. Herramientas y dependencias
 
@@ -459,157 +445,7 @@ Los valores numéricos concretos deben tomarse de los resultados generados por l
 
 La conexión física, niveles eléctricos, pines y configuración del puerto deben verificarse con la documentación de la tarjeta y los archivos de configuración del proyecto antes de conectar señales.
 
----
-
-# 10. Guía de reproducción
-
-Esta sección describe el flujo general para revisar, simular y trabajar con el proyecto.
-
-## 10.1 Obtener el repositorio
-
-Clonar el repositorio desde GitHub:
-
-```bash
-git clone https://github.com/adonayreynoso3-dot/fpga-imu-sensor-fusion.git
-```
-
-Ingresar a la carpeta:
-
-```bash
-cd fpga-imu-sensor-fusion
-```
-
-## 10.2 Abrir el proyecto en Quartus Prime
-
-1. Instalar Intel Quartus Prime con soporte para Cyclone IV GX.
-2. Abrir Quartus Prime.
-3. Localizar la carpeta `quartus/`.
-4. Abrir el archivo de proyecto `.qpf` correspondiente.
-5. Revisar la asignación de pines.
-6. Comprobar las restricciones de reloj.
-7. Ejecutar la compilación del diseño.
-8. Revisar los mensajes de síntesis y temporización.
-
-La frecuencia de reloj objetivo está documentada en:
-
-`quartus/imu_fusion_de2i150.sdc`
-
-## 10.3 Ejecutar simulaciones en QuestaSim
-
-1. Abrir QuestaSim.
-2. Localizar los testbenches dentro de `tb/`.
-3. Identificar el script de simulación correspondiente.
-4. Compilar los módulos RTL y los bancos de prueba.
-5. Ejecutar la simulación.
-6. Revisar las formas de onda.
-7. Comprobar los mensajes de resultado de las pruebas.
-
-Las simulaciones permiten analizar el funcionamiento de los módulos sin necesidad de cargar inicialmente el diseño en la FPGA.
-
-## 10.4 Ejecutar herramientas Python
-
-Dentro de `scripts/python/` se encuentran las herramientas relacionadas con el envío y manejo de información serial.
-
-Para utilizar estas herramientas:
-
-1. Instalar Python 3.
-2. Instalar las dependencias indicadas por los scripts.
-3. Instalar PySerial cuando sea necesario.
-4. Identificar el puerto COM correspondiente.
-5. Configurar los parámetros seriales conforme al protocolo.
-6. Ejecutar el script correspondiente.
-7. Registrar y revisar los datos recibidos.
-
-Instalación de PySerial:
-
-```bash
-pip install pyserial
-```
-
-La configuración de baud rate, trama, campos y escalamiento debe coincidir con la definición de:
-
-`docs/FORMATOS_Y_PROTOCOLO.md`
-
-## 10.5 Ejecutar la comparación en MATLAB
-
-Dentro de `scripts/matlab/` se encuentran las herramientas de comparación numérica.
-
-El procedimiento general es:
-
-1. Abrir MATLAB.
-2. Localizar la carpeta de scripts.
-3. Identificar el archivo de comparación.
-4. Revisar los archivos de datos requeridos.
-5. Ejecutar el modelo de referencia.
-6. Comparar las estimaciones Roll y Pitch.
-7. Revisar las métricas de error.
-8. Generar las gráficas correspondientes.
-
-Es importante utilizar muestras equivalentes y alineadas temporalmente para que la comparación sea válida.
-
-> **Nota:** los nombres de scripts, argumentos y archivos de entrada deben consultarse directamente en las carpetas del repositorio. Esta guía no presupone comandos que no estén definidos en el proyecto.
-
----
-
-# 11. Estructura del repositorio
-
-El proyecto está organizado en directorios que separan la documentación, el diseño digital, la simulación y las herramientas externas.
-
-```text
-fpga-imu-sensor-fusion/
-│
-├── assets/
-│   ├── asignacion_pines_de2i150.jpeg
-│   ├── comparacion_pitch.png
-│   ├── comparacion_roll.png
-│   ├── consola_questa_pass.png
-│   ├── error_cuantizacion.png
-│   ├── fsm_uart_tx.png
-│   ├── rtl_fsmd_core.png
-│   ├── rtl_top_level_quartus.png
-│   ├── sim_wave_fusion_core.png
-│   ├── sim_wave_uart_rx.png
-│   └── telemetria_uart_powershell.png
-│
-├── docs/
-│   ├── FORMATOS_Y_PROTOCOLO.md
-│   ├── Resultados.txt
-│   └── ...
-│
-├── quartus/
-│   ├── imu_fusion_de2i150.sdc
-│   └── ...
-│
-├── rtl/
-│   ├── imu_fusion_de2i150.v
-│   ├── imu_fusion_core.v
-│   ├── imu_controller.v
-│   ├── imu_datapath.v
-│   ├── uart_rx.v
-│   ├── uart_tx.v
-│   └── ...
-│
-├── tb/
-│   ├── tb_imu_fusion_core.v
-│   ├── tb_imu_uart_packet_rx.v
-│   ├── tb_uart_loopback.v
-│   └── ...
-│
-├── scripts/
-│   ├── python/
-│   │   └── ...
-│   │
-│   └── matlab/
-│       └── ...
-│
-└── README.md
-```
-
-La estructura anterior es una representación orientativa de la organización del proyecto. Consultar los directorios reales para conocer todos los archivos incluidos.
-
----
-
-# 12. Documentación adicional
+# 10. Documentación adicional
 
 Para profundizar en la implementación, consultar los siguientes recursos del repositorio:
 
@@ -625,9 +461,8 @@ Para profundizar en la implementación, consultar los siguientes recursos del re
 | `scripts/matlab/` | Modelo de referencia y comparación. |
 | `assets/` | Evidencia visual, diagramas y resultados gráficos. |
 
----
 
-# 13. Competencias técnicas desarrolladas
+# 11. Competencias técnicas desarrolladas
 
 El desarrollo de este proyecto permite trabajar con diferentes áreas de la ingeniería electrónica, computación y robótica.
 
@@ -668,9 +503,8 @@ El desarrollo de este proyecto permite trabajar con diferentes áreas de la inge
 - MATLAB.
 - Python.
 
----
 
-# 14. Autores y contexto académico
+# 12. Autores y contexto académico
 
 **Institución:** Universidad de Guadalajara — Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI).
 
@@ -687,7 +521,6 @@ El desarrollo de este proyecto permite trabajar con diferentes áreas de la inge
 - **Adonay Reynoso Jaimes**
 - **José Ernesto Villaseñor Topete**
 
----
 
 <div align="center">
 
