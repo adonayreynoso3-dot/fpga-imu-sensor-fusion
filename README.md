@@ -321,17 +321,17 @@ El repositorio contempla distintos niveles de comprobación:
 
 ### Error y métricas
 
-Para una comparación cuantitativa entre una referencia \(r[k]\) y la salida FPGA \(y[k]\), puede utilizarse el error:
+Para una comparación cuantitativa entre una referencia $\(r[k]\)$ y la salida FPGA $\(y[k]\)$, puede utilizarse el error:
 
-\[
+$$
 e[k] = y[k] - r[k]
-\]
+$$
 
 y el error cuadrático medio:
 
-\[
+$$
 RMSE = \sqrt{\frac{1}{N}\sum_{k=1}^{N}(y[k]-r[k])^2}
-\]
+$$
 
 La interpretación de estas métricas requiere que ambas señales estén expresadas en las mismas unidades, tengan alineación temporal y utilicen el mismo conjunto de muestras. Los valores numéricos concretos deben tomarse de los resultados generados por los scripts y documentos del repositorio.
 
@@ -382,7 +382,7 @@ Para profundizar en la implementación, consultar los siguientes recursos del re
 
 ### Autores
 
-- **Adonay Reynoso Jaimes** — [@Adonay0510](https://github.com/Adonay0510)
+- **Adonay Reynoso Jaimes** 
 - **José Ernesto Villaseñor Topete**
 
 
