@@ -287,8 +287,6 @@ UART describe el protocolo de comunicación serial. Los niveles eléctricos de l
 
 Las siguientes figuras están enlazadas directamente desde la carpeta `assets/`.
 
-Se incluyen individualmente para que GitHub pueda mostrarlas dentro del README y facilitar la revisión de cada parte del desarrollo.
-
 ## 7.1 Diseño RTL e integración en Quartus
 
 Esta sección reúne las vistas del diseño digital, la integración de los módulos y la configuración física de la FPGA.
